@@ -137,8 +137,35 @@ background:radial-gradient(60% 50% at 20% 20%,#bcd0ff 0,transparent 70%),radial-
 .js .fold{opacity:0;transform:perspective(1100px) rotateX(-14deg) translateY(30px);transform-origin:50% 0;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 .js .fold.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .fold{opacity:1;transform:none;transition:none}}
+
+/* panier & compte */
+.ic{position:relative;width:38px;height:38px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;font-size:22px;transition:background .2s,transform .2s}
+.ic:hover{background:rgba(20,22,28,.08)}.ic:active{transform:scale(.9)}
+.bd{position:absolute;top:1px;right:-1px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#0071e3;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.av{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}.av.big{width:64px;height:64px;font-size:26px;margin:0 auto 14px}
+@media(max-width:640px){nav .go{display:none}}
+html:has(dialog[open]){overflow:hidden}
+dialog{border:0;padding:0;color:var(--ink);background:var(--panel)}
+dialog::backdrop{background:rgba(20,22,30,.38);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+#cart{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(440px,100%);box-shadow:-20px 0 60px rgba(20,30,60,.2)}
+#cart[open]{display:flex;flex-direction:column;animation:sl .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes sl{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:18px 18px 10px 24px}.ch h2{font-size:28px}
+.cbody{flex:1;overflow:auto;padding:0 24px}
+.ln{display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.ln span{display:block;color:var(--mut);font-size:14px}.qt{display:flex;align-items:center;gap:10px}
+.qt button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px;line-height:1;transition:background .2s,transform .2s}
+.qt button:hover{background:#e6e9f1}.qt button:active{transform:scale(.88)}
+.empty{text-align:center;color:var(--mut);padding:50px 0 24px}.cbody .btn{display:block;text-align:center}
+.cfoot{padding:16px 24px calc(20px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.cfoot dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:15px}.cfoot dd{margin:0;text-align:right}
+.tt{font-size:19px;font-weight:700;padding-top:8px;border-top:1px solid var(--line)}
+.fine{font-size:12px;color:var(--mut);margin:10px 0 14px}.cfoot .btn{width:100%;text-align:center}
+#acct{border-radius:28px;width:min(400px,calc(100% - 32px));padding:34px 28px 28px;margin:auto}
+#acct[open]{animation:pop .3s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+#acct .x{position:absolute;top:12px;right:12px}.am{text-align:center}.am h2{font-size:26px;margin-bottom:8px}.am p{color:var(--mut);margin-bottom:18px}.am .note{margin:12px 0 0}
 </style></head><body>
-<nav class="glass" aria-label="Navigation"><a class="nb" href="#"><i class="logo tile sm" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></a><a class="l" href="#produits">Produits</a><a class="l" href="#etapes">Comment ça marche</a><a class="l" href="#sites">Sites internet</a><a class="go" href="#produits">Commander</a></nav>
+<nav class="glass" aria-label="Navigation"><a class="nb" href="#"><i class="logo tile sm" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></a><a class="l" href="#produits">Produits</a><a class="l" href="#etapes">Comment ça marche</a><a class="l" href="#sites">Sites internet</a><button class="ic" id="acc" aria-label="Compte"></button><button class="ic" id="cartb" aria-label="Panier"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bd" id="bd" hidden>0</span></button><a class="go" href="#produits">Commander</a></nav>
 <main id="home"><header class="hero"><div class="ht"><div class="brand"><i class="logo tile" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></div><h1>Un geste.<br>Un avis.</h1>
 <p>Vos clients approchent leur téléphone de la plaque. Votre page d’avis Google s’ouvre. Lien programmé à la commande, livré prêt à poser.</p>
 <div class="cta"><a class="btn w" href="#produits">Voir les produits</a><a class="btn g glass" href="#sites">Demander un devis</a></div></div>
@@ -153,10 +180,11 @@ background:radial-gradient(60% 50% at 20% 20%,#bcd0ff 0,transparent 70%),radial-
 <div class="fold" style="--d:0.24s"><b>3</b><h3>Il laisse son avis</h3><p>Une note, quelques mots, avant même d’avoir quitté les lieux. Pas de NFC ? Le QR code mène au même endroit.</p></div></div></section>
 
 <section class="web fold" id="sites"><h2>Un site internet qui vous ressemble.</h2><p>Une vitrine sur mesure pour votre commerce, pensée pour le téléphone de vos clients.</p><div class="from">À partir de 49 € <s>79 €</s></div><div><button class="btn w" data-msg="Aperçu statique : la demande de devis est active sur le site en ligne.">Demander un devis</button><p class="note"></p></div></section>
-<footer class="foot"><div class="brand"><i class="logo tile" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></div><h2>Un geste. Un avis.</h2><p>Prix TTC, TVA non applicable, art. 293 B du CGI. Livraison 4,90 €, offerte dès 79 € d’achat. Aperçu statique : paiement et panier actifs sur le site en ligne.</p></footer></main>
+<footer class="foot"><div class="brand"><i class="logo tile" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></div><h2>Un geste. Un avis.</h2><p>Prix TTC, TVA non applicable, art. 293 B du CGI. Livraison 4,90 €, offerte dès 79 € d’achat.</p></footer></main>
 <main id="prod" hidden></main>
+<dialog id="cart" aria-label="Panier"><header class="ch"><h2>Panier</h2><button class="ic" data-close aria-label="Fermer">×</button></header><div class="cbody" id="cb"></div><div class="cfoot" id="cf" hidden></div></dialog>
+<dialog id="acct" aria-label="Compte"></dialog>
 <script>
-const MSG="Aperçu statique : le panier est actif sur le site en ligne. Rien n’a été commandé.";
 const PROC=["Comment ça se passe","Vous commandez, puis nous vous envoyons la maquette par e-mail. Après votre validation, nous fabriquons, programmons et testons avant l’envoi suivi. Le délai vous est indiqué par e-mail."];
 const P=[
 {id:"plaque",n:"Plaque NFC avis Google",p:"19,99",o:"39,99",c1:"#dfe6ff",c2:"#b7c6ff",d:"Votre lien d’avis Google programmé à la commande. Le client approche son téléphone et laisse son avis.",
@@ -176,7 +204,7 @@ pts:[["5 plaques NFC programmables","Cinq plaques programmées avec votre lien G
 ["La création de votre site web","Nous créons votre site web."],["Modifiable pendant 3 mois","Votre site reste modifiable pendant 3 mois."],["Hébergé à vie","Votre site reste hébergé à vie."],PROC]}];
 const price=p=>p.p+" €"+(p.o?" <s>"+p.o+" €</s>":"");
 const art=p=>!p.t?`<i class="plq fill" role="img" aria-label="Plaque NFC avis Google bleue et blanche avec QR code"></i>`:`<div class="win"><b></b><s></s><s></s></div><div class="fan" style="--st:${p.st}px">${Array.from({length:p.t},(_,i)=>`<i class="plq" style="--k:${i-(p.t-1)/2}"></i>`).join("")}</div>`;
-const buy=p=>`<button class="btn w" data-msg="${MSG}" data-ok="Ajouté ✓">Ajouter au panier · ${p.p} €</button><p class="note"></p>`;
+const buy=p=>`<button class="btn w" data-add="${p.id}">Ajouter au panier · ${p.p} €</button>`;
 const page=p=>`<div class="pv"><a class="back glass" href="#produits">‹ Tous les produits</a>
 <div class="ph fold"><div class="art sq" style="--c1:${p.c1};--c2:${p.c2}">${art(p)}</div><div><h1>${p.n}</h1><div class="pr2">${price(p)}</div><p class="lead">${p.d}</p><ul class="inc">${p.inc.map(x=>`<li>${x}</li>`).join("")}</ul>${buy(p)}<p class="ship">Livraison 4,90 €, offerte dès 79 € d’achat. Prix TTC, TVA non applicable, art. 293 B du CGI.</p></div></div>
 <div class="pts">${p.pts.map((t,i)=>`<section class="pt fold" style="--d:${i%2*.1}s"><h2>${t[0]}</h2><p>${t[1]}</p></section>`).join("")}</div>
@@ -199,6 +227,46 @@ if(p){pg.innerHTML=page(p);home.hidden=true;pg.hidden=false;scrollTo({top:0,beha
 else{pg.hidden=true;home.hidden=false;document.title="VYNKONFC · Un geste. Un avis.";const t=h&&document.getElementById(h);if(t)t.scrollIntoView();else scrollTo({top:0,behavior:"instant"});requestAnimationFrame(upd)}}
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
 const fold=()=>document.querySelectorAll(".fold:not(.in)").forEach(el=>io?io.observe(el):el.classList.add("in"));
+/* panier + compte */
+const FB={apiKey:"AIzaSyBi-S_DPMwezBiXSPeLwBwHivi3CJiUAKg",authDomain:"vynko-nfc.firebaseapp.com",databaseURL:"",projectId:"vynko-nfc",storageBucket:"vynko-nfc.firebasestorage.app",messagingSenderId:"1046776819261",appId:"1:1046776819261:web:a4292e93e8a49f37418454"};
+const FREE=7900,SHIP=490,TVA=0,KEY="vk-cart",SDK="https://www.gstatic.com/firebasejs/10.14.1/";
+const cents=s=>Math.round(parseFloat(s.replace(",","."))*100),eur=c=>(c/100).toFixed(2).replace(".",",")+" €",byId=id=>P.find(p=>p.id==id),esc=s=>s.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const cartD=document.getElementById("cart"),acctD=document.getElementById("acct"),cb=document.getElementById("cb"),cf=document.getElementById("cf"),bd=document.getElementById("bd"),ab=document.getElementById("acc");
+const ICON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>';
+let cart=[],user=null,fb=null;
+try{cart=JSON.parse(localStorage.getItem(KEY)||"[]").filter(i=>byId(i.id)&&i.q>0)}catch(e){}
+const totals=()=>{const sub=cart.reduce((a,i)=>a+cents(byId(i.id).p)*i.q,0),ship=!sub||sub>=FREE?0:SHIP,total=sub+ship;return{sub,ship,total,tva:Math.round(total*TVA/(1+TVA))}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}
+if(user&&fb)fb.db.set(fb.db.ref(fb.rtdb,"users/"+user.uid+"/cart"),cart.length?Object.fromEntries(cart.map(i=>[i.id,i.q])):null).catch(()=>{})}
+function draw(){const n=cart.reduce((a,i)=>a+i.q,0),t=totals();bd.textContent=n;bd.hidden=!n;
+cb.innerHTML=cart.length?cart.map(i=>{const p=byId(i.id),u=cents(p.p);return `<div class="ln"><div><b>${p.n}</b><span>${eur(u)}</span></div><div class="qt"><button data-q="${i.id}" data-d="-1" aria-label="Retirer un">−</button><span>${i.q}</span><button data-q="${i.id}" data-d="1" aria-label="Ajouter un">+</button></div><strong>${eur(u*i.q)}</strong></div>`}).join(""):`<p class="empty">Votre panier est vide.</p><a class="btn w" href="#produits" data-close>Voir les produits</a>`;
+cf.hidden=!cart.length;
+cf.innerHTML=cart.length?`<dl><dt>Sous-total</dt><dd>${eur(t.sub)}</dd><dt>Livraison</dt><dd>${t.ship?eur(t.ship):"Offerte"}</dd><dt>TVA</dt><dd>${TVA?eur(t.tva)+" incluse":"non applicable"}</dd><dt class="tt">Total TTC</dt><dd class="tt">${eur(t.total)}</dd></dl><p class="fine">${t.ship?"Plus que "+eur(FREE-t.sub)+" pour la livraison offerte. ":""}${TVA?"":"TVA non applicable, art. 293 B du CGI."}</p><button class="btn w" id="pay">Payer · ${eur(t.total)}</button><p class="note" id="pn"></p>`:""}
+function add(id){const l=cart.find(i=>i.id==id);l?l.q=Math.min(20,l.q+1):cart.push({id,q:1});save();draw();cartD.showModal()}
+async function pay(){const t=totals(),pn=document.getElementById("pn");
+if(!(user&&fb)){pn.textContent="Aperçu : le paiement en ligne n’est pas encore branché. Connectez-vous pour enregistrer votre commande.";return}
+try{const r=fb.db.push(fb.db.ref(fb.rtdb,"orders/"+user.uid));
+await fb.db.set(r,{items:cart.map(i=>({id:i.id,name:byId(i.id).n,q:i.q,unit:cents(byId(i.id).p)})),subtotal:t.sub,shipping:t.ship,tva:t.tva,total:t.total,status:"en attente de paiement",createdAt:Date.now()});
+cart=[];save();draw();cb.innerHTML=`<p class="empty"><b>Commande enregistrée</b><br>Référence VK-${r.key.slice(-6).toUpperCase()}.<br>Le paiement en ligne n’est pas encore branché.</p>`}
+catch(e){pn.textContent="Impossible d’enregistrer la commande. Réessayez."}}
+async function loadFb(){if(fb)return fb;const[a,au,db]=await Promise.all(["app","auth","database"].map(m=>import(SDK+"firebase-"+m+".js")));const app=a.initializeApp(FB);fb={au,db,auth:au.getAuth(app),rtdb:db.getDatabase(app,FB.databaseURL||undefined)};return fb}
+async function pull(){try{const s=await fb.db.get(fb.db.ref(fb.rtdb,"users/"+user.uid+"/cart"));Object.entries(s.val()||{}).forEach(([id,q])=>{q=Math.min(20,Math.max(1,+q||1));const l=cart.find(i=>i.id==id);if(l)l.q=Math.max(l.q,q);else if(byId(id))cart.push({id,q})});save();draw()}catch(e){}}
+async function login(){const m=document.getElementById("am");try{const f=await loadFb();await f.au.signInWithPopup(f.auth,new f.au.GoogleAuthProvider());acctD.close()}catch(e){m.textContent=!fb?"La connexion Google est disponible sur le site en ligne, pas dans cet aperçu.":e.code=="auth/unauthorized-domain"?"Domaine non autorisé : ajoutez-le dans Firebase, Authentication, Paramètres, Domaines autorisés.":"Connexion annulée ou impossible."}}
+function renderAcct(){const n=user?user.displayName||user.email||"Compte":"",x='<button class="ic x" data-close aria-label="Fermer">×</button>';
+ab.innerHTML=user?`<span class="av">${esc(n[0].toUpperCase())}</span>`:ICON;
+acctD.innerHTML=user?`${x}<div class="am"><span class="av big">${esc(n[0].toUpperCase())}</span><h2>${esc(n)}</h2><p>${esc(user.email||"")}</p><button class="btn w" id="out">Se déconnecter</button></div>`:`${x}<div class="am"><h2>Connexion</h2><p>Retrouvez votre panier et vos commandes sur tous vos appareils. Se connecter est facultatif pour commander.</p><button class="btn w" id="goog">Continuer avec Google</button><p class="note" id="am"></p></div>`}
+document.addEventListener("click",e=>{const t=e.target,a=t.closest("[data-add]"),q=t.closest("[data-q]"),c=t.closest("[data-close]");
+if(a)return add(a.dataset.add);
+if(q){const l=cart.find(i=>i.id==q.dataset.q);l.q=Math.min(20,l.q+ +q.dataset.d);if(l.q<1)cart=cart.filter(i=>i!==l);save();return draw()}
+if(t.closest("#pay"))return pay();
+if(c)return c.closest("dialog").close();
+if(t.closest("#cartb")){draw();return cartD.showModal()}
+if(t.closest("#acc")){renderAcct();return acctD.showModal()}
+if(t.closest("#goog"))return login();
+if(t.closest("#out"))return fb.au.signOut(fb.auth).then(()=>acctD.close());
+if(t===cartD||t===acctD){const r=t.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)t.close()}});
+renderAcct();draw();
+loadFb().then(f=>f.au.onAuthStateChanged(f.auth,u=>{user=u;renderAcct();if(u)pull()})).catch(()=>{});
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
 addEventListener("hashchange",()=>{route();fold()});route();fold();
 </script></body></html>

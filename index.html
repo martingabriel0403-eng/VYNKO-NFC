@@ -228,7 +228,7 @@ else{pg.hidden=true;home.hidden=false;document.title="VYNKONFC · Un geste. Un a
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
 const fold=()=>document.querySelectorAll(".fold:not(.in)").forEach(el=>io?io.observe(el):el.classList.add("in"));
 /* panier + compte */
-const FB={apiKey:"AIzaSyBi-S_DPMwezBiXSPeLwBwHivi3CJiUAKg",authDomain:"vynko-nfc.firebaseapp.com",databaseURL:"",projectId:"vynko-nfc",storageBucket:"vynko-nfc.firebasestorage.app",messagingSenderId:"1046776819261",appId:"1:1046776819261:web:a4292e93e8a49f37418454"};
+const FB={apiKey:"AIzaSyBi-S_DPMwezBiXSPeLwBwHivi3CJiUAKg",authDomain:"vynko-nfc.firebaseapp.com",databaseURL:"https://vynko-nfc-default-rtdb.europe-west1.firebasedatabase.app",projectId:"vynko-nfc",storageBucket:"vynko-nfc.firebasestorage.app",messagingSenderId:"1046776819261",appId:"1:1046776819261:web:a4292e93e8a49f37418454"};
 const FREE=7900,SHIP=490,TVA=0,KEY="vk-cart",SDK="https://www.gstatic.com/firebasejs/10.14.1/";
 const cents=s=>Math.round(parseFloat(s.replace(",","."))*100),eur=c=>(c/100).toFixed(2).replace(".",",")+" €",byId=id=>P.find(p=>p.id==id),esc=s=>s.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
 const cartD=document.getElementById("cart"),acctD=document.getElementById("acct"),cb=document.getElementById("cb"),cf=document.getElementById("cf"),bd=document.getElementById("bd"),ab=document.getElementById("acc");

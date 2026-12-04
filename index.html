@@ -164,6 +164,25 @@ dialog::backdrop{background:rgba(20,22,30,.38);-webkit-backdrop-filter:blur(5px)
 #acct{border-radius:28px;width:min(400px,calc(100% - 32px));padding:34px 28px 28px;margin:auto}
 #acct[open]{animation:pop .3s cubic-bezier(.2,.8,.2,1)}@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
 #acct .x{position:absolute;top:12px;right:12px}.am{text-align:center}.am h2{font-size:26px;margin-bottom:8px}.am p{color:var(--mut);margin-bottom:18px}.am .note{margin:12px 0 0}
+
+/* film produit */
+.film{height:320vh;position:relative;margin:0 max(12px,3vw) 14px}
+.stick{position:sticky;top:0;height:100svh;border-radius:36px;overflow:hidden;display:grid;place-items:center;padding-top:60px;background:radial-gradient(50% 55% at 50% 52%,var(--c1),var(--bg))}
+.scene{perspective:1400px;display:flex;flex-direction:column;align-items:center}
+.box{position:relative;width:min(300px,62vw);aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-42deg) scale(.92);will-change:transform}
+.sl{position:absolute;inset:0;border-radius:9%;background:#d9dfee}
+.fr{position:absolute;inset:0;border-radius:9%;overflow:hidden;transform:translateZ(7.5px);backface-visibility:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.fr svg{display:block;width:100%;height:100%}
+.fr::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent calc(var(--sh,0)*100% - 22%),rgba(255,255,255,.4) calc(var(--sh,0)*100%),transparent calc(var(--sh,0)*100% + 22%))}
+.shd{display:block;width:200px;height:26px;margin-top:50px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,30,60,.35),transparent)}
+.co{position:absolute;top:50%;margin-top:-60px;width:min(300px,30vw);opacity:0}
+.co.r{right:max(24px,5vw)}.co.l{left:max(24px,5vw)}
+.co h2{font-size:clamp(22px,2.6vw,32px);margin-bottom:8px}.co p{color:var(--mut);font-size:17px}
+.co::before{content:"";position:absolute;top:16px;width:46px;height:1px;background:var(--ink)}
+.co::after{content:"";position:absolute;top:12px;width:9px;height:9px;border-radius:50%;background:#0071e3}
+.co.r::before{left:-58px}.co.r::after{left:-66px}.co.l::before{right:-58px}.co.l::after{right:-66px}
+@media(max-width:760px){.scene{margin-top:-16vh}.box{width:min(220px,56vw)}.co{top:auto;bottom:6%;margin:0;left:24px;right:24px;width:auto;text-align:center}.co::before,.co::after{display:none}}
+@media (prefers-reduced-motion:reduce){.film{height:auto}.stick{position:static;height:auto;padding:40px 24px;display:block}.scene{align-items:center;margin:0 0 24px}.co{position:static;opacity:1;width:auto;margin:16px 0;transform:none}.co::before,.co::after{display:none}}
 </style></head><body>
 <nav class="glass" aria-label="Navigation"><a class="nb" href="#"><i class="logo tile sm" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></a><a class="l" href="#produits">Produits</a><a class="l" href="#etapes">Comment ça marche</a><a class="l" href="#sites">Sites internet</a><button class="ic" id="acc" aria-label="Compte"></button><button class="ic" id="cartb" aria-label="Panier"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bd" id="bd" hidden>0</span></button><a class="go" href="#produits">Commander</a></nav>
 <main id="home"><header class="hero"><div class="ht"><div class="brand"><i class="logo tile" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></div><h1>Un geste.<br>Un avis.</h1>
@@ -207,7 +226,7 @@ const art=p=>!p.t?`<i class="plq fill" role="img" aria-label="Plaque NFC avis Go
 const buy=p=>`<button class="btn w" data-add="${p.id}">Ajouter au panier · ${p.p} €</button>`;
 const page=p=>`<div class="pv"><a class="back glass" href="#produits">‹ Tous les produits</a>
 <div class="ph fold"><div class="art sq" style="--c1:${p.c1};--c2:${p.c2}">${art(p)}</div><div><h1>${p.n}</h1><div class="pr2">${price(p)}</div><p class="lead">${p.d}</p><ul class="inc">${p.inc.map(x=>`<li>${x}</li>`).join("")}</ul>${buy(p)}<p class="ship">Livraison 4,90 €, offerte dès 79 € d’achat. Prix TTC, TVA non applicable, art. 293 B du CGI.</p></div></div>
-<div class="pts">${p.pts.map((t,i)=>`<section class="pt fold" style="--d:${i%2*.1}s"><h2>${t[0]}</h2><p>${t[1]}</p></section>`).join("")}</div>
+${film(p)}${p.pts.length>3?`<div class="pts">${p.pts.slice(3).map((t,i)=>`<section class="pt fold" style="--d:${i%2*.1}s"><h2>${t[0]}</h2><p>${t[1]}</p></section>`).join("")}</div>`:""}
 <section class="pt buy fold"><h2>${p.n}</h2><div><div class="pr2">${price(p)}</div>${buy(p)}</div></section></div>`;
 const tr=document.getElementById("track"),dt=document.getElementById("dots");
 tr.innerHTML=P.map(p=>`<a class="card" href="#produit-${p.id}" aria-label="${p.n}"><div class="art" style="--c1:${p.c1};--c2:${p.c2}">${art(p)}</div><div class="info"><h3>${p.n}</h3><p>${p.d}</p><div class="row"><span class="pr">${price(p)}</span><span class="more">Découvrir</span></div></div></a>`).join("");
@@ -221,10 +240,26 @@ tr.addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();nx.
 [...dt.children].forEach((b,i)=>b.onclick=()=>go(i));
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.arr,.more,.back,nav a');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2,d=document.createElement('span');d.className='rip';d.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px';b.append(d);setTimeout(()=>d.remove(),650)});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-msg]");if(!b)return;const n=b.parentElement.querySelector(".note");if(n)n.textContent=b.dataset.msg;if(b.dataset.ok&&!b.dataset.w){const t=b.firstChild,o=t.textContent;b.dataset.w=1;t.textContent=b.dataset.ok;setTimeout(()=>{t.textContent=o;delete b.dataset.w},1400)}});
+const GG='<path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>';
+const qr=(x,y,s)=>{let r=11,o="";const n=21,c=s/n,R=()=>(r=r*16807%2147483647)/2147483647;
+for(let j=0;j<n;j++)for(let i=0;i<n;i++){const F=[[0,0],[14,0],[0,14]].find(([a,b])=>i>=a&&i<a+7&&j>=b&&j<b+7);let on;
+if(F){const d=Math.max(Math.abs(i-F[0]-3),Math.abs(j-F[1]-3));on=d==3||d<=1}else on=R()>.5;
+if(on)o+=`<rect x="${(x+i*c).toFixed(1)}" y="${(y+j*c).toFixed(1)}" width="${c.toFixed(1)}" height="${c.toFixed(1)}"/>`}return `<g fill="#111">${o}</g>`};
+const FRONT=`<svg viewBox="0 0 300 300" role="img" aria-label="Plaque NFC : Laissez-nous votre avis sur Google"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3355f2"/><stop offset="1" stop-color="#1c38d4"/></linearGradient></defs><rect width="300" height="300" fill="#fff"/><path d="M0 0H300V164C262 148 214 182 150 170C96 160 44 146 0 168Z" fill="url(#gb)"/><circle cx="150" cy="58" r="30" fill="#fff"/><g transform="translate(132 40) scale(1.5)">${GG}</g><text x="34" y="122" fill="#fff" font-size="12.5" font-family="Instrument Sans,Arial,sans-serif" textLength="232" lengthAdjust="spacingAndGlyphs"><tspan font-weight="800">LAISSEZ-NOUS</tspan> VOTRE AVIS SUR <tspan font-weight="800">GOOGLE</tspan></text><text x="22" y="204" fill="#111" font-size="9.5" font-family="Instrument Sans,Arial,sans-serif"><tspan font-weight="800">COLLEZ</tspan> VOTRE TÉLÉPHONE</text><g fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round"><ellipse cx="66" cy="246" rx="40" ry="30"/><path d="M52 233q10 13 0 26M60 228q15 18 0 36M68 223q20 23 0 46"/><rect x="82" y="222" width="24" height="46" rx="5" fill="#fff"/></g><text x="94" y="249" text-anchor="middle" font-size="7" font-weight="800" font-family="Arial,sans-serif" fill="#111">NFC</text><text x="250" y="198" text-anchor="middle" font-size="8" fill="#444" font-family="Instrument Sans,Arial,sans-serif">OU</text><text x="250" y="209" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111" font-family="Instrument Sans,Arial,sans-serif">SCANNEZ-MOI</text>${qr(218,216,64)}</svg>`;
+const plate=()=>`<div class="box">${Array.from({length:15},(_,i)=>`<i class="sl" style="transform:translateZ(${i-7}px)"></i>`).join("")}<div class="fr">${FRONT}</div></div>`;
+const film=p=>`<section class="film" style="--c1:${p.c1};--c2:${p.c2}"><div class="stick"><div class="scene">${plate()}<i class="shd"></i></div>${p.pts.slice(0,3).map((t,i)=>`<div class="co ${i%2?"l":"r"}"><h2>${t[0]}</h2><p>${t[1]}</p></div>`).join("")}</div></section>`;
+let fm=null;
+function runFilm(){if(fm){removeEventListener("scroll",fm);fm=null}
+const f=document.querySelector(".film");if(!f||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const bx=f.querySelector(".box"),cs=[...f.querySelectorAll(".co")],n=cs.length;
+fm=()=>{const r=f.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),q=p*(n-1);
+bx.style.transform=`rotateX(${10-14*p}deg) rotateY(${-42+84*p}deg) scale(${.92+.12*p})`;bx.style.setProperty("--sh",p);
+cs.forEach((c,i)=>{const o=Math.max(0,Math.min(1,1.3-Math.abs(q-i)*1.7));c.style.opacity=o;c.style.transform=`translateX(${(1-o)*(i%2?-30:30)}px)`})};
+addEventListener("scroll",fm,{passive:true});fm()}
 const home=document.getElementById("home"),pg=document.getElementById("prod");
 function route(){const h=location.hash.slice(1),p=P.find(x=>"produit-"+x.id==h);
-if(p){pg.innerHTML=page(p);home.hidden=true;pg.hidden=false;scrollTo({top:0,behavior:"instant"});document.title=p.n+" · VYNKONFC"}
-else{pg.hidden=true;home.hidden=false;document.title="VYNKONFC · Un geste. Un avis.";const t=h&&document.getElementById(h);if(t)t.scrollIntoView();else scrollTo({top:0,behavior:"instant"});requestAnimationFrame(upd)}}
+if(p){pg.innerHTML=page(p);runFilm();home.hidden=true;pg.hidden=false;scrollTo({top:0,behavior:"instant"});document.title=p.n+" · VYNKONFC"}
+else{if(fm){removeEventListener("scroll",fm);fm=null}pg.hidden=true;home.hidden=false;document.title="VYNKONFC · Un geste. Un avis.";const t=h&&document.getElementById(h);if(t)t.scrollIntoView();else scrollTo({top:0,behavior:"instant"});requestAnimationFrame(upd)}}
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"}):null;
 const fold=()=>document.querySelectorAll(".fold:not(.in)").forEach(el=>io?io.observe(el):el.classList.add("in"));
 /* panier + compte */

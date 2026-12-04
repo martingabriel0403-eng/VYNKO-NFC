@@ -114,10 +114,8 @@ background:radial-gradient(60% 50% at 20% 20%,#bcd0ff 0,transparent 70%),radial-
 .lead{color:var(--mut);max-width:28em}
 .inc{list-style:none;padding:0;display:grid;gap:10px;margin:20px 0 26px}.inc li::before{content:"\2713";margin-right:10px;color:#0071e3;font-weight:700}
 .ship{font-size:13px;color:var(--mut);margin-top:14px;max-width:30em}
-.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;padding:0 max(24px,6vw)}
 .pt{background:var(--panel);border-radius:28px;padding:32px;box-shadow:0 1px 0 var(--line) inset,0 14px 36px rgba(20,30,60,.06)}
 .pt h2{font-size:clamp(24px,2.8vw,32px);margin-bottom:10px}.pt p{font-size:17px;color:var(--mut)}
-.pt:last-child:nth-child(odd){grid-column:1/-1}
 .pt .note{font-size:13px;margin-top:8px}
 .pt.buy{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;margin:14px max(24px,6vw) 64px}
 @media(max-width:700px){.pt.buy{grid-template-columns:1fr}}
@@ -166,7 +164,7 @@ dialog::backdrop{background:rgba(20,22,30,.38);-webkit-backdrop-filter:blur(5px)
 #acct .x{position:absolute;top:12px;right:12px}.am{text-align:center}.am h2{font-size:26px;margin-bottom:8px}.am p{color:var(--mut);margin-bottom:18px}.am .note{margin:12px 0 0}
 
 /* film produit */
-.film{height:320vh;position:relative;margin:0 max(12px,3vw) 14px}
+.film{height:calc(var(--n)*85vh + 100vh);position:relative;margin:0 max(12px,3vw) 14px}
 .stick{position:sticky;top:0;height:100svh;border-radius:36px;overflow:hidden;display:grid;place-items:center;padding-top:60px;background:radial-gradient(50% 55% at 50% 52%,var(--c1),var(--bg))}
 .scene{perspective:1400px;display:flex;flex-direction:column;align-items:center}
 .box{position:relative;width:min(300px,62vw);aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-42deg) scale(.92);will-change:transform}
@@ -175,14 +173,16 @@ dialog::backdrop{background:rgba(20,22,30,.38);-webkit-backdrop-filter:blur(5px)
 .fr svg{display:block;width:100%;height:100%}
 .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent calc(var(--sh,0)*100% - 22%),rgba(255,255,255,.4) calc(var(--sh,0)*100%),transparent calc(var(--sh,0)*100% + 22%))}
 .shd{display:block;width:200px;height:26px;margin-top:50px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,30,60,.35),transparent)}
-.co{position:absolute;top:50%;margin-top:-60px;width:min(300px,30vw);opacity:0}
+.co{position:absolute;top:50%;margin-top:-100px;width:min(360px,31vw);opacity:0}
 .co.r{right:max(24px,5vw)}.co.l{left:max(24px,5vw)}
-.co h2{font-size:clamp(22px,2.6vw,32px);margin-bottom:8px}.co p{color:var(--mut);font-size:17px}
+.co h2{font-size:clamp(28px,3.6vw,48px);margin-bottom:12px}.co p{color:var(--mut);font-size:clamp(18px,1.7vw,23px)}
 .co::before{content:"";position:absolute;top:16px;width:46px;height:1px;background:var(--ink)}
 .co::after{content:"";position:absolute;top:12px;width:9px;height:9px;border-radius:50%;background:#0071e3}
 .co.r::before{left:-58px}.co.r::after{left:-66px}.co.l::before{right:-58px}.co.l::after{right:-66px}
-@media(max-width:760px){.scene{margin-top:-16vh}.box{width:min(220px,56vw)}.co{top:auto;bottom:6%;margin:0;left:24px;right:24px;width:auto;text-align:center}.co::before,.co::after{display:none}}
-@media (prefers-reduced-motion:reduce){.film{height:auto}.stick{position:static;height:auto;padding:40px 24px;display:block}.scene{align-items:center;margin:0 0 24px}.co{position:static;opacity:1;width:auto;margin:16px 0;transform:none}.co::before,.co::after{display:none}}
+@media(max-width:980px){.scene{margin-top:-16vh}.box{width:min(220px,56vw)}.co{top:auto;bottom:5%;margin:0;left:24px;right:24px;width:auto;text-align:center}.co h2{font-size:clamp(26px,5.6vw,36px)}.co p{font-size:clamp(17px,2.6vw,20px)}.co::before,.co::after{display:none}}
+.bk{position:absolute;inset:0;border-radius:9%;transform:translateZ(-7.5px) rotateY(180deg);backface-visibility:hidden;background:radial-gradient(70% 70% at 30% 20%,#2b3350,#14161c);display:grid;place-content:center;justify-items:center;gap:14px;color:#f1f3f8}.bk .logo{width:150px;height:150px}.bk .wm{font-size:12px}
+.pg{position:absolute;top:74px;left:50%;width:140px;height:3px;margin-left:-70px;border-radius:2px;background:rgba(20,22,28,.15);overflow:hidden}.pg b{display:block;height:100%;width:0;background:var(--ink)}
+@media (prefers-reduced-motion:reduce){.pg{display:none}.film{height:auto}.stick{position:static;height:auto;padding:40px 24px;display:block}.scene{align-items:center;margin:0 0 24px}.co{position:static;opacity:1;width:auto;margin:16px 0;transform:none}.co::before,.co::after{display:none}}
 </style></head><body>
 <nav class="glass" aria-label="Navigation"><a class="nb" href="#"><i class="logo tile sm" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></a><a class="l" href="#produits">Produits</a><a class="l" href="#etapes">Comment ça marche</a><a class="l" href="#sites">Sites internet</a><button class="ic" id="acc" aria-label="Compte"></button><button class="ic" id="cartb" aria-label="Panier"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="bd" id="bd" hidden>0</span></button><a class="go" href="#produits">Commander</a></nav>
 <main id="home"><header class="hero"><div class="ht"><div class="brand"><i class="logo tile" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></div><h1>Un geste.<br>Un avis.</h1>
@@ -212,7 +212,7 @@ pts:[["Un geste, et la page d’avis s’ouvre","Le client approche son téléph
 ["Un QR code pour les autres","Son NFC n’est pas activé ? Le QR code imprimé sur la plaque mène au même endroit."],
 ["Votre lien, programmé à la commande","Vous indiquez votre lien d’avis Google en commandant. Nous programmons la puce, la verrouillons, puis testons la plaque avant l’envoi."],
 ["Sans pile, sans branchement","La puce NFC fonctionne sans alimentation : c’est le téléphone du client qui la lit."],
-["Dans les règles de Google","Tous vos clients arrivent sur la même page d’avis, sans tri ni contrepartie."]]},
+["Dans les règles de Google","Tous vos clients arrivent sur la même page d’avis, sans tri ni contrepartie."],PROC]},
 {id:"starter",n:"Pack Site Web Starter",p:"149",t:2,st:64,c1:"#ffe0d2",c2:"#ffa98a",d:"2 plaques NFC et 1 site web, modifiable pendant 1 mois et hébergé à vie.",
 inc:["2 plaques NFC","1 site web modifiable pendant 1 mois","Hébergement à vie"],
 pts:[["2 plaques NFC","Deux plaques à placer là où vos clients passent. Ils approchent leur téléphone et votre page d’avis Google s’ouvre ; le QR code imprimé prend le relais si le NFC n’est pas activé."],
@@ -226,7 +226,7 @@ const art=p=>!p.t?`<i class="plq fill" role="img" aria-label="Plaque NFC avis Go
 const buy=p=>`<button class="btn w" data-add="${p.id}">Ajouter au panier · ${p.p} €</button>`;
 const page=p=>`<div class="pv"><a class="back glass" href="#produits">‹ Tous les produits</a>
 <div class="ph fold"><div class="art sq" style="--c1:${p.c1};--c2:${p.c2}">${art(p)}</div><div><h1>${p.n}</h1><div class="pr2">${price(p)}</div><p class="lead">${p.d}</p><ul class="inc">${p.inc.map(x=>`<li>${x}</li>`).join("")}</ul>${buy(p)}<p class="ship">Livraison 4,90 €, offerte dès 79 € d’achat. Prix TTC, TVA non applicable, art. 293 B du CGI.</p></div></div>
-${film(p)}${p.pts.length>3?`<div class="pts">${p.pts.slice(3).map((t,i)=>`<section class="pt fold" style="--d:${i%2*.1}s"><h2>${t[0]}</h2><p>${t[1]}</p></section>`).join("")}</div>`:""}
+${film(p)}
 <section class="pt buy fold"><h2>${p.n}</h2><div><div class="pr2">${price(p)}</div>${buy(p)}</div></section></div>`;
 const tr=document.getElementById("track"),dt=document.getElementById("dots");
 tr.innerHTML=P.map(p=>`<a class="card" href="#produit-${p.id}" aria-label="${p.n}"><div class="art" style="--c1:${p.c1};--c2:${p.c2}">${art(p)}</div><div class="info"><h3>${p.n}</h3><p>${p.d}</p><div class="row"><span class="pr">${price(p)}</span><span class="more">Découvrir</span></div></div></a>`).join("");
@@ -246,15 +246,17 @@ for(let j=0;j<n;j++)for(let i=0;i<n;i++){const F=[[0,0],[14,0],[0,14]].find(([a,
 if(F){const d=Math.max(Math.abs(i-F[0]-3),Math.abs(j-F[1]-3));on=d==3||d<=1}else on=R()>.5;
 if(on)o+=`<rect x="${(x+i*c).toFixed(1)}" y="${(y+j*c).toFixed(1)}" width="${c.toFixed(1)}" height="${c.toFixed(1)}"/>`}return `<g fill="#111">${o}</g>`};
 const FRONT=`<svg viewBox="0 0 300 300" role="img" aria-label="Plaque NFC : Laissez-nous votre avis sur Google"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3355f2"/><stop offset="1" stop-color="#1c38d4"/></linearGradient></defs><rect width="300" height="300" fill="#fff"/><path d="M0 0H300V164C262 148 214 182 150 170C96 160 44 146 0 168Z" fill="url(#gb)"/><circle cx="150" cy="58" r="30" fill="#fff"/><g transform="translate(132 40) scale(1.5)">${GG}</g><text x="34" y="122" fill="#fff" font-size="12.5" font-family="Instrument Sans,Arial,sans-serif" textLength="232" lengthAdjust="spacingAndGlyphs"><tspan font-weight="800">LAISSEZ-NOUS</tspan> VOTRE AVIS SUR <tspan font-weight="800">GOOGLE</tspan></text><text x="22" y="204" fill="#111" font-size="9.5" font-family="Instrument Sans,Arial,sans-serif"><tspan font-weight="800">COLLEZ</tspan> VOTRE TÉLÉPHONE</text><g fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round"><ellipse cx="66" cy="246" rx="40" ry="30"/><path d="M52 233q10 13 0 26M60 228q15 18 0 36M68 223q20 23 0 46"/><rect x="82" y="222" width="24" height="46" rx="5" fill="#fff"/></g><text x="94" y="249" text-anchor="middle" font-size="7" font-weight="800" font-family="Arial,sans-serif" fill="#111">NFC</text><text x="250" y="198" text-anchor="middle" font-size="8" fill="#444" font-family="Instrument Sans,Arial,sans-serif">OU</text><text x="250" y="209" text-anchor="middle" font-size="8.5" font-weight="800" fill="#111" font-family="Instrument Sans,Arial,sans-serif">SCANNEZ-MOI</text>${qr(218,216,64)}</svg>`;
-const plate=()=>`<div class="box">${Array.from({length:15},(_,i)=>`<i class="sl" style="transform:translateZ(${i-7}px)"></i>`).join("")}<div class="fr">${FRONT}</div></div>`;
-const film=p=>`<section class="film" style="--c1:${p.c1};--c2:${p.c2}"><div class="stick"><div class="scene">${plate()}<i class="shd"></i></div>${p.pts.slice(0,3).map((t,i)=>`<div class="co ${i%2?"l":"r"}"><h2>${t[0]}</h2><p>${t[1]}</p></div>`).join("")}</div></section>`;
+const BACK=`<div class="bk"><i class="logo" role="img" aria-label="Logo VYNKONFC"></i><span class="wm">VYNKONFC</span></div>`;
+const plate=()=>`<div class="box">${Array.from({length:15},(_,i)=>`<i class="sl" style="transform:translateZ(${i-7}px)"></i>`).join("")}${BACK}<div class="fr">${FRONT}</div></div>`;
+const PRIX=p=>["Prix et livraison",(p.o?p.p+" € au lieu de "+p.o+" €. ":p.p+" €. ")+"Livraison 4,90 €, offerte dès 79 € d’achat. Prix TTC, TVA non applicable, art. 293 B du CGI."];
+const film=p=>{const L=[...p.pts,PRIX(p)];return `<section class="film" style="--c1:${p.c1};--c2:${p.c2};--n:${L.length}"><div class="stick"><div class="scene">${plate()}<i class="shd"></i></div>${L.map((t,i)=>`<div class="co ${i%2?"l":"r"}"><h2>${t[0]}</h2><p>${t[1]}</p></div>`).join("")}<i class="pg"><b></b></i></div></section>`};
 let fm=null;
 function runFilm(){if(fm){removeEventListener("scroll",fm);fm=null}
 const f=document.querySelector(".film");if(!f||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-const bx=f.querySelector(".box"),cs=[...f.querySelectorAll(".co")],n=cs.length;
-fm=()=>{const r=f.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),q=p*(n-1);
-bx.style.transform=`rotateX(${10-14*p}deg) rotateY(${-42+84*p}deg) scale(${.92+.12*p})`;bx.style.setProperty("--sh",p);
-cs.forEach((c,i)=>{const o=Math.max(0,Math.min(1,1.3-Math.abs(q-i)*1.7));c.style.opacity=o;c.style.transform=`translateX(${(1-o)*(i%2?-30:30)}px)`})};
+const bx=f.querySelector(".box"),cs=[...f.querySelectorAll(".co")],bar=f.querySelector(".pg b"),n=cs.length;
+fm=()=>{const r=f.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),q=p*(n-1),w=innerWidth<=980;
+bx.style.transform=`rotateX(${8+10*Math.sin(p*Math.PI*3)}deg) rotateY(${-40+360*p}deg) scale(${.9+.2*Math.sin(p*Math.PI)})`;bx.style.setProperty("--sh",(p*3)%1);bar.style.width=p*100+"%";
+cs.forEach((c,i)=>{const d=Math.abs(q-i),o=Math.max(0,Math.min(1,w?1.5-d*3:1.8-d*2.2));c.style.opacity=o;c.style.transform=`translateX(${(1-o)*(i%2?-30:30)}px)`})};
 addEventListener("scroll",fm,{passive:true});fm()}
 const home=document.getElementById("home"),pg=document.getElementById("prod");
 function route(){const h=location.hash.slice(1),p=P.find(x=>"produit-"+x.id==h);

@@ -425,6 +425,7 @@ const vkAdd=(t,me)=>{const d=document.createElement("div");d.className="vkm"+(me
 async function vkAsk(t){t=t.trim();if(!t||vkBusy)return;vkBusy=true;vkAdd(t,1);vkH.push({role:"user",content:t});vki.value="";const w=vkAdd("Vynko écrit…");let a="";
 try{const c=new AbortController(),m=setTimeout(()=>c.abort(),20000);const r=await fetch("/api/vynko",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({messages:vkH.slice(-13)}),signal:c.signal});clearTimeout(m);if(r.ok)a=(await r.json()).reply||""}catch(e){}
 a=a||vkLocal(t);w.textContent=a;vkH.push({role:"assistant",content:a});vkl.scrollTop=vkl.scrollHeight;vkBusy=false}
+const GEMINI_CLE="AQ.Ab8RN6IMZxpJQOB_SzxiD63kucbcFEfJvpvgNtAC7LF_hji4eQ";
 document.getElementById("vks").append(...["Comment marche la plaque ?","Quels sont les prix ?","Quel pack choisir ?","Trouver mon lien Google","Où placer la plaque ?","Répondre à un avis négatif","La livraison ?"].map(t=>{const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=()=>vkAsk(t);return b}));
 document.getElementById("vkf").onsubmit=e=>{e.preventDefault();vkAsk(vki.value)};
 document.getElementById("vkb").onclick=()=>{if(!vkl.children.length)vkAdd("Bonjour, moi c’est Vynko ! Une question sur nos plaques ou nos sites ? Je suis là pour vous aider.");vkD.showModal()};

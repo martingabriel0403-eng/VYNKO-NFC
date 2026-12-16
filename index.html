@@ -650,7 +650,7 @@ const t=document.startViewTransition(flip);t.ready.then(()=>H.animate({clipPath:
 H.classList.add("thm-anim");flip();setTimeout(()=>H.classList.remove("thm-anim"),600)})})();
 /* demande de devis : formulaire, vérifications, envoi, confirmation */
 (()=>{const D=document.getElementById("devis"),F=document.getElementById("dvf"),done=document.getElementById("dvdone"),err=document.getElementById("dverr"),btn=F.querySelector(".dvs");
-const open=n=>{F.hidden=false;done.hidden=true;err.textContent="";if(n){const r=F.querySelector(`input[name=besoin][value="${n}"]`);if(r)r.checked=true}D.showModal();setTimeout(()=>F.nom.focus(),60)};
+const open=n=>{F.hidden=false;done.hidden=true;err.textContent="";if(n){const r=F.querySelector(`input[name=besoin][value="${n}"]`);if(r)r.checked=true}D.showModal();if(!pow)solve().catch(()=>{pow=null});setTimeout(()=>F.nom.focus(),60)};
 document.querySelectorAll("[data-devis]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();open(b.dataset.devis)}));
 D.addEventListener("click",e=>{if(e.target===D||e.target.closest("[data-close]"))D.close()});
 /* adresse : suggestions officielles (adresse.data.gouv.fr) et carte Google Maps */
@@ -665,7 +665,10 @@ ad.addEventListener("blur",()=>setTimeout(()=>{closeSug();showMap(ad.value)},150
 ad.addEventListener("input",()=>{clearTimeout(tq);clearTimeout(tm);const q=ad.value.trim();if(q.length<4){closeSug();return}
 tq=setTimeout(async()=>{try{const r=await fetch("https://api-adresse.data.gouv.fr/search/?limit=5&q="+encodeURIComponent(q));const j=await r.json();if(ad.value.trim()!==q)return;items=(j.features||[]).map(f=>f.properties);cur=-1;paint()}catch(x){}},250);
 tm=setTimeout(()=>showMap(ad.value),1200)});
-const SEND=async d=>{const r=await fetch("/api/devis",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));return r.ok?{ok:true,ref:j.ref}:{ok:false,err:j.error}};
+/* anti-robot : le navigateur résout en arrière-plan un petit calcul demandé par le serveur, pendant que le client remplit le formulaire */
+let pow=null;const W=`onmessage=async e=>{const{salt,challenge,maxnumber}=e.data,enc=new TextEncoder();for(let n=0;n<=maxnumber;n++){const h=await crypto.subtle.digest("SHA-256",enc.encode(salt+n));const x=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");if(x===challenge){postMessage(n);return}}postMessage(-1)}`;
+const solve=()=>pow=(async()=>{const c=await (await fetch("/api/devis",{cache:"no-store"})).json();const n=await new Promise((ok,ko)=>{const w=new Worker(URL.createObjectURL(new Blob([W],{type:"text/javascript"})));w.onmessage=m=>{w.terminate();m.data<0?ko():ok(m.data)};w.onerror=ko;w.postMessage(c)});return{salt:c.salt,number:n,signature:c.signature}})();
+const SEND=async d=>{let p;try{p=await (pow||solve())}catch(x){pow=null;return{ok:false,err:"La vérification anti-robot n’a pas pu se faire. Vérifiez votre connexion et réessayez."}}pow=null;const wt=3300-(Date.now()-Number(p.salt.split(".")[0]));if(wt>0)await new Promise(r=>setTimeout(r,wt));d.pow=p;const r=await fetch("/api/devis",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(d)});const j=await r.json().catch(()=>({}));return r.ok?{ok:true,ref:j.ref}:{ok:false,err:j.error}};
 F.addEventListener("input",e=>{e.target.removeAttribute("aria-invalid");if(e.target===F.email||e.target===F.tel){F.email.removeAttribute("aria-invalid");F.tel.removeAttribute("aria-invalid")}});
 F.addEventListener("submit",async e=>{e.preventDefault();if(btn.classList.contains("load"))return;err.textContent="";F.querySelectorAll("[aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"));const d=Object.fromEntries(new FormData(F));let bad=null;
 const mark=(el,m)=>{el.setAttribute("aria-invalid","true");if(!bad){bad=el;err.textContent=m}};

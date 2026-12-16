@@ -5,6 +5,8 @@
 // 4. champ piège invisible et contrôle de l'origine
 // 5. filtres de contenu (liens, texte suspect)
 // 6. au plus 5 envois par adresse IP toutes les 10 minutes (et une règle de pare-feu Vercel peut s'y ajouter)
+// 7. case « Je ne suis pas un robot » : le clic lance le calcul, et le serveur analyse le comportement
+//    (navigateur piloté, clic simulé, aucune souris/clavier/toucher, frappe trop rapide, navigateur sans écran...)
 // E-mail via Resend si RESEND_API_KEY et DEVIS_TO sont définies sur Vercel, sinon journaux Vercel.
 const crypto = require("crypto");
 const clean = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
@@ -17,7 +19,29 @@ const same = (a, b) => typeof a === "string" && typeof b === "string" && a.lengt
 const used = new Map(); // jetons déjà utilisés (par instance du serveur)
 const hits = new Map(); // envois récents par adresse IP (par instance du serveur)
 const tooMany = ip => { const now = Date.now(), t = (hits.get(ip) || []).filter(x => now - x < 10 * 60 * 1000); t.push(now); hits.set(ip, t); if (hits.size > 5000) hits.clear(); return t.length > 5; };
-const BOT = { error: "La vérification anti-robot a échoué. Rechargez la page et réessayez." };
+const BOT = { error: "La vérification anti-robot a échoué. Recochez « Je ne suis pas un robot » et réessayez." };
+
+// Analyse du comportement envoyé avec la case « Je ne suis pas un robot ».
+// Blocage immédiat pour les signes certains, sinon score de suspicion (refus à partir de 3).
+const BOT_UA = /headless|phantomjs|puppeteer|playwright|selenium|webdriver|python|curl|wget|node-fetch|axios|go-http|java\/|okhttp|scrapy|httpclient|libwww/i;
+function human(h, ua, d) {
+  if (!h || typeof h !== "object") return "absent";
+  const n = k => (Number.isFinite(+h[k]) ? +h[k] : 0);
+  if (h.wd === true) return "navigateur piloté (webdriver)";
+  if (h.tr !== true) return "clic simulé sur la case";
+  if (!ua || BOT_UA.test(ua)) return "logiciel automatique";
+  let score = 0;
+  const chars = (d.nom + d.commerce + d.adresse + d.email + d.tel + d.message).length;
+  if (n("k") + n("p") + n("t") === 0) score += 3;           // ni clavier, ni souris, ni toucher
+  if (n("tc") < 800) score += 2;                           // case cochée moins d'une seconde après l'ouverture
+  if (h.pt === "mouse" && n("p") < 5) score += 2;          // clic à la souris sans avoir bougé la souris
+  if (h.pt === "mouse" && n("ov") === 0) score += 1;       // clic à la souris sans survoler la case
+  if (n("k") >= 15 && n("kr") < 35) score += 3;            // frappe surhumaine : moins de 35 ms entre deux touches en moyenne
+  if (n("f") === 0) score += 1;                            // aucun champ n'a reçu le focus
+  if (n("lg") === 0) score += 1;                           // aucune langue : navigateur sans interface
+  if (n("sw") === 0) score += 2;                           // pas d'écran
+  return score >= 3 ? "comportement automatique (score " + score + ")" : "";
+}
 
 function checkPow(p) {
   if (!p || typeof p.salt !== "string" || typeof p.signature !== "string" || !Number.isInteger(p.number)) return false;
@@ -61,6 +85,8 @@ module.exports = async (req, res) => {
   if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return res.status(400).json({ error: "Adresse e-mail invalide." });
   if (d.tel && d.tel.replace(/\D/g, "").length < 9) return res.status(400).json({ error: "Numéro de téléphone incomplet." });
   if (!b.accord) return res.status(400).json({ error: "Accord de contact manquant." });
+  const why = human(b.beh, String(req.headers["user-agent"] || ""), d);
+  if (why) { console.warn("Devis refusé :", why, ip); return res.status(400).json(BOT); }
   // Filtres de contenu : les robots de spam glissent des liens et du code
   const links = (d.message.match(/https?:\/\/|www\./gi) || []).length;
   if (links > 1 || /https?:\/\/|www\.|<[a-z/!]/i.test(d.nom + d.commerce + d.adresse + d.tel) || /<\s*(a|script|iframe)\b|\[url=/i.test(d.message))
